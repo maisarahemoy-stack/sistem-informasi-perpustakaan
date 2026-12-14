@@ -32,7 +32,11 @@ class BookController extends Controller
             'author' => ['required', 'string', 'max:255'],
             'publisher' => ['nullable', 'string', 'max:255'],
             'published_year' => ['nullable', 'integer', 'min:1000', 'max:2100'],
-            'stock' => ['required', 'integer', 'min:0'],
+            'stock' => ['required', 'integer', 'min:0', 'max:999999'],
+        ], [
+            'stock.integer' => 'Stok buku harus berupa angka bulat yang valid.',
+            'stock.min' => 'Stok buku minimal 0.',
+            'stock.max' => 'Stok buku maksimal 999.999.',
         ]);
 
         Book::create($validated);
@@ -62,7 +66,11 @@ class BookController extends Controller
             'author' => ['required', 'string', 'max:255'],
             'publisher' => ['nullable', 'string', 'max:255'],
             'published_year' => ['nullable', 'integer', 'min:1000', 'max:2100'],
-            'stock' => ['required', 'integer', 'min:0'],
+            'stock' => ['required', 'integer', 'min:0', 'max:999999'],
+        ], [
+            'stock.integer' => 'Stok buku harus berupa angka bulat yang valid.',
+            'stock.min' => 'Stok buku minimal 0.',
+            'stock.max' => 'Stok buku maksimal 999.999.',
         ]);
 
         $book->update($validated);
